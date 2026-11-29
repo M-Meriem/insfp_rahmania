@@ -1,0 +1,22 @@
+PHOTOS 360° DE LA VISITE VIRTUELLE
+===================================
+Les 4 images de ce dossier sont des rendus 3D SIMULÉS, pour tester la visite.
+Elles ne montrent PAS votre institut.
+Remplacez-les par vos vraies photos 360° en gardant EXACTEMENT les mêmes noms :
+
+  entree.jpg    -> entrée de l'institut
+  info.jpg      -> salle informatique
+  reseaux.jpg   -> laboratoire réseaux & fibre optique
+  cloud.jpg     -> espace cloud & cybersécurité
+
+Format : équirectangulaire (rapport 2:1), ex. 4096 x 2048 px, JPEG, moins de 1,5 Mo.
+
+Comment les prendre avec un téléphone :
+  - application "Google Street View" > Caméra > mode Photo Sphère (gratuit), ou
+  - mode "Panorama 360" / "Photo sphere" de l'appareil photo, ou
+  - une caméra 360° (Insta360, Ricoh Theta…).
+Tenez le téléphone à hauteur d'yeux, tournez sur vous-même sans bouger les pieds.
+
+Placer les flèches de navigation : dans script.js, mettez TOUR_DEBUG = true,
+ouvrez la visite, cliquez à l'endroit voulu (porte, couloir…) et lisez "yaw" et
+"pitch" dans la console du navigateur (F12), puis reportez-les dans TOUR_SCENES.
