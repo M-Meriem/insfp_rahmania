@@ -12,6 +12,19 @@ window.I18N = {
      FR — uniquement les textes utilisés par le JavaScript
      ---------------------------------------------------------- */
   fr: {
+    "tour.s.entree.n": "Entrée de l'institut",
+    "tour.s.entree.d": "Point de départ de la visite : l'accueil de l'INSFP Rahmania, au pôle de Sidi Abdellah.",
+    "tour.s.info.n": "Salle informatique",
+    "tour.s.info.d": "Les salles informatiques où se déroulent les ateliers pratiques des filières du numérique.",
+    "tour.s.reseaux.n": "Laboratoire réseaux & fibre optique",
+    "tour.s.reseaux.d": "Le laboratoire dédié aux réseaux, à la fibre optique et aux télécommunications.",
+    "tour.s.cloud.n": "Cloud & cybersécurité",
+    "tour.s.cloud.d": "Les plateformes cloud et cybersécurité pour s'exercer sur des infrastructures virtualisées.",
+    "tour.go": "Aller à : {n}",
+    "tour.loading": "Chargement…",
+    "ct.mapAria": "Ouvrir l'adresse de l'institut dans Google Maps",
+    "tour.errImg": "Image 360° introuvable. Vérifiez que le dossier panoramas/ est bien à côté de index.html et que les noms des fichiers sont corrects (entree.jpg, info.jpg, reseaux.jpg, cloud.jpg).",
+    "tour.errFile": "La visite ne peut pas fonctionner quand la page est ouverte directement depuis le disque (file://). Hébergez le site ou lancez un serveur local, par exemple : python -m http.server",
     "menu.open": "Ouvrir le menu",
     "menu.close": "Fermer le menu",
     "chat.open": "Ouvrir l'assistant",
@@ -28,6 +41,31 @@ window.I18N = {
      EN
      ---------------------------------------------------------- */
   en: {
+    "nav.tour": "360° Tour",
+    "tour.eyebrow": "Virtual tour",
+    "tour.h2": "Explore the institute in 360°, without leaving your screen",
+    "tour.p": "Step into our computer rooms, our networks and fiber-optics lab and our cloud and cybersecurity spaces. Drag to look around, then follow the arrows to move from one room to the next.",
+    "tour.posterT": "Virtual tour of INSFP Rahmania",
+    "tour.posterP": "4 places to explore · works on phone, tablet and computer",
+    "tour.start": "Start the tour",
+    "tour.hint": "Drag to look around",
+    "tour.err": "The tour could not be loaded right now. Check your connection and try again.",
+    "tour.listAria": "Tour locations",
+    "tour.stageAria": "360° virtual tour of the institute",
+    "tour.cta": "Plan an on-site visit",
+    "tour.s.entree.n": "Institute entrance",
+    "tour.s.entree.d": "Starting point of the tour: the INSFP Rahmania reception, at the Sidi Abdellah hub.",
+    "tour.s.info.n": "Computer room",
+    "tour.s.info.d": "The computer rooms where the hands-on workshops of the digital programs take place.",
+    "tour.s.reseaux.n": "Networks & fiber-optics lab",
+    "tour.s.reseaux.d": "The lab dedicated to networks, fiber optics and telecommunications.",
+    "tour.s.cloud.n": "Cloud & cybersecurity",
+    "tour.s.cloud.d": "The cloud and cybersecurity platforms for practicing on virtualized infrastructures.",
+    "tour.go": "Go to: {n}",
+    "tour.loading": "Loading…",
+    "ct.mapAria": "Open the institute's address in Google Maps",
+    "tour.errImg": "360° image not found. Check that the panoramas/ folder sits next to index.html and that the file names are correct (entree.jpg, info.jpg, reseaux.jpg, cloud.jpg).",
+    "tour.errFile": "The tour cannot work when the page is opened straight from disk (file://). Host the site or run a local server, for example: python -m http.server",
     "menu.open": "Open menu",
     "menu.close": "Close menu",
     "chat.open": "Open the assistant",
@@ -160,6 +198,31 @@ window.I18N = {
      AR
      ---------------------------------------------------------- */
   ar: {
+    "nav.tour": "جولة 360°",
+    "tour.eyebrow": "جولة افتراضية",
+    "tour.h2": "تجوّلوا في المعهد بزاوية 360° دون مغادرة شاشتكم",
+    "tour.p": "ادخلوا قاعاتنا المعلوماتية ومخبر الشبكات والألياف البصرية وفضاءات الحوسبة السحابية والأمن السيبراني. اسحبوا للنظر حولكم، ثم اتبعوا الأسهم للانتقال من قاعة إلى أخرى.",
+    "tour.posterT": "جولة افتراضية في INSFP الرحمانية",
+    "tour.posterP": "4 أماكن للاستكشاف · تعمل على الهاتف واللوحة والحاسوب",
+    "tour.start": "ابدأ الجولة",
+    "tour.hint": "اسحب للنظر حولك",
+    "tour.err": "تعذّر تحميل الجولة حاليًا. تحقّقوا من اتصالكم بالإنترنت وأعيدوا المحاولة.",
+    "tour.listAria": "أماكن الجولة",
+    "tour.stageAria": "جولة افتراضية بزاوية 360° في المعهد",
+    "tour.cta": "تحديد موعد لزيارة ميدانية",
+    "tour.s.entree.n": "مدخل المعهد",
+    "tour.s.entree.d": "نقطة انطلاق الجولة: استقبال INSFP الرحمانية بقطب سيدي عبد الله.",
+    "tour.s.info.n": "القاعة المعلوماتية",
+    "tour.s.info.d": "القاعات المعلوماتية حيث تجري الورشات التطبيقية لتخصصات الرقمنة.",
+    "tour.s.reseaux.n": "مخبر الشبكات والألياف البصرية",
+    "tour.s.reseaux.d": "المخبر المخصص للشبكات والألياف البصرية والاتصالات.",
+    "tour.s.cloud.n": "الحوسبة السحابية والأمن السيبراني",
+    "tour.s.cloud.d": "منصات الحوسبة السحابية والأمن السيبراني للتدرّب على بنى تحتية افتراضية.",
+    "tour.go": "الانتقال إلى: {n}",
+    "tour.loading": "جارٍ التحميل…",
+    "ct.mapAria": "فتح عنوان المعهد في خرائط غوغل",
+    "tour.errImg": "تعذّر العثور على صورة 360°. تأكدوا من وجود مجلد panoramas/ بجانب index.html ومن صحة أسماء الملفات.",
+    "tour.errFile": "لا يمكن أن تعمل الجولة عند فتح الصفحة مباشرة من القرص (file://). انشروا الموقع أو شغّلوا خادمًا محليًا، مثال: python -m http.server",
     "menu.open": "فتح القائمة",
     "menu.close": "إغلاق القائمة",
     "chat.open": "فتح المساعد",
@@ -608,6 +671,7 @@ window.I18N = {
   chat: {
     fr: {
       hello: "Bonjour ! Je suis l'assistant de l'<strong>INSFP Rahmania</strong>. Je peux vous renseigner sur les filières, les débouchés, les effectifs, l'inscription et nos coordonnées. Que souhaitez-vous savoir ?",
+      visite: "Vous pouvez <strong>visiter l'institut en 360°</strong> depuis cette page : salle informatique, laboratoire réseaux et fibre optique, espaces cloud et cybersécurité. <a href='#visite'>Lancer la visite virtuelle</a><br>Pour une visite sur place, appelez-nous au 020 36 21 12.",
       institut: "L'<strong>INSFP Rahmania</strong> est un établissement public de formation professionnelle rattaché au <strong>pôle de Sidi Abdellah</strong> (Rahmania, Alger). Il forme des techniciens aux métiers du numérique, avec des ateliers pratiques, des projets et des stages en entreprise. <a href=\"#institut\">Découvrir l'institut</a>",
       filieres: (list) => "Nous proposons <strong>7 filières</strong> du numérique :" + list + "Dites-moi laquelle vous intéresse pour en savoir plus. <a href=\"#formations\">Voir les formations</a>",
       more: "Demandez-moi aussi les <em>débouchés</em> ou les <em>compétences</em> de cette filière.",
@@ -628,11 +692,12 @@ window.I18N = {
       merci: "Avec plaisir ! N'hésitez pas si vous avez d'autres questions. 😊",
       bye: "Au revoir et à bientôt à l'INSFP Rahmania !",
       unknown: (tel, mail) => "Je n'ai pas trouvé de réponse précise à cette question dans le contenu du site. Je peux vous parler des <em>filières</em>, des <em>débouchés</em>, des <em>effectifs</em>, de l'<em>inscription</em> ou du <em>contact</em>. Pour toute autre demande, appelez-nous au <a href=\"tel:+21320362112\">" + tel + "</a> ou écrivez à <a href=\"mailto:" + mail + "\">" + mail + "</a>.",
-      chips: ["Quelles filières ?", "Combien de stagiaires ?", "Comment s'inscrire ?", "Quels débouchés ?", "Contact", "Où êtes-vous ?"]
+      chips: ["Quelles filières ?", "Combien de stagiaires ?", "Comment s'inscrire ?", "Quels débouchés ?", "Contact", "Où êtes-vous ?", "Visite virtuelle ?"]
     },
 
     en: {
       hello: "Hello! I’m the <strong>INSFP Rahmania</strong> assistant. I can tell you about our programs, career opportunities, headcounts, enrollment and contact details. What would you like to know?",
+      visite: "You can <strong>tour the institute in 360°</strong> right from this page: computer room, networks and fiber-optics lab, cloud and cybersecurity spaces. <a href='#visite'>Start the virtual tour</a><br>For an on-site visit, call us on 020 36 21 12.",
       institut: "<strong>INSFP Rahmania</strong> is a public vocational training institution attached to the <strong>Sidi Abdellah hub</strong> (Rahmania, Algiers). It trains technicians for digital professions, with hands-on workshops, projects and company internships. <a href=\"#institut\">Discover the institute</a>",
       filieres: (list) => "We offer <strong>7 digital programs</strong>:" + list + "Tell me which one interests you to learn more. <a href=\"#formations\">See the programs</a>",
       more: "You can also ask me about the <em>career opportunities</em> or the <em>skills</em> of this program.",
@@ -653,11 +718,12 @@ window.I18N = {
       merci: "My pleasure! Feel free to ask if you have other questions. 😊",
       bye: "Goodbye, and see you soon at INSFP Rahmania!",
       unknown: (tel, mail) => "I couldn’t find a precise answer to that in the site’s content. I can tell you about the <em>programs</em>, <em>career opportunities</em>, <em>headcounts</em>, <em>enrollment</em> or <em>contact</em> details. For anything else, call us on <a href=\"tel:+21320362112\">" + tel + "</a> or write to <a href=\"mailto:" + mail + "\">" + mail + "</a>.",
-      chips: ["Which programs?", "How many trainees?", "How do I enroll?", "Career opportunities?", "Contact", "Where are you?"]
+      chips: ["Which programs?", "How many trainees?", "How do I enroll?", "Career opportunities?", "Contact", "Where are you?", "Virtual tour?"]
     },
 
     ar: {
       hello: "مرحبًا! أنا مساعد <strong>INSFP الرحمانية</strong>. يمكنني إفادتك بشأن التخصصات والآفاق المهنية وعدد المتربصين والتسجيل وبيانات الاتصال. ماذا تود أن تعرف؟",
+      visite: "يمكنكم <strong>القيام بجولة في المعهد بزاوية 360°</strong> من هذه الصفحة: القاعة المعلوماتية ومخبر الشبكات والألياف البصرية وفضاءات الحوسبة السحابية والأمن السيبراني. <a href='#visite'>ابدأ الجولة الافتراضية</a><br>لزيارة ميدانية، اتصلوا بنا على <span dir='ltr'>020 36 21 12</span>.",
       institut: "<strong>INSFP الرحمانية</strong> مؤسسة عمومية للتكوين المهني تابعة لـ<strong>قطب سيدي عبد الله</strong> (الرحمانية، الجزائر العاصمة). تُكوِّن تقنيين في المهن الرقمية، من خلال ورشات تطبيقية ومشاريع وتربصات في المؤسسات. <a href=\"#institut\">اكتشف المعهد</a>",
       filieres: (list) => "نقترح <strong>7 تخصصات</strong> رقمية:" + list + "أخبرني بالتخصص الذي يهمك لأزيدك تفصيلًا. <a href=\"#formations\">عرض التخصصات</a>",
       more: "يمكنك أيضًا أن تسألني عن <em>الآفاق المهنية</em> أو <em>المهارات</em> الخاصة بهذا التخصص.",
@@ -678,7 +744,7 @@ window.I18N = {
       merci: "على الرحب والسعة! لا تترددوا في طرح أسئلة أخرى. 😊",
       bye: "إلى اللقاء، ونراكم قريبًا في INSFP الرحمانية!",
       unknown: (tel, mail) => "لم أجد جوابًا دقيقًا لهذا السؤال في محتوى الموقع. يمكنني الحديث عن <em>التخصصات</em> و<em>الآفاق المهنية</em> و<em>عدد المتربصين</em> و<em>التسجيل</em> و<em>الاتصال</em>. ولأي طلب آخر، اتصلوا بنا على <a href=\"tel:+21320362112\">" + tel + "</a> أو راسلونا على <a href=\"mailto:" + mail + "\">" + mail + "</a>.",
-      chips: ["ما هي التخصصات؟", "كم عدد المتربصين؟", "كيف أسجّل؟", "ما هي الآفاق المهنية؟", "اتصال", "أين تقعون؟"]
+      chips: ["ما هي التخصصات؟", "كم عدد المتربصين؟", "كيف أسجّل؟", "ما هي الآفاق المهنية؟", "اتصال", "أين تقعون؟", "جولة افتراضية؟"]
     }
   },
 
@@ -730,6 +796,7 @@ window.I18N = {
     institut:  ["institut", "insfp", "ecole", "etablissement", "qui etes vous", "presentation", "propos", "public", "pole",
                 "institute", "school", "about", "who are you", "establishment",
                 "معهد", "مدرسه", "من انتم", "مؤسسه", "حكومي", "عمومي"],
+    visite:    ["visite", "visiter", "visitez", "360", "tour virtuel", "visite virtuelle", "virtual tour", "visit", "visiting", "جوله", "زياره", "زيارة", "جوله افتراضيه"],
     aide:      ["aide", "aider", "quoi", "que peux tu", "que pouvez vous", "help", "what can you do", "مساعده", "ساعدني"],
     merci:     ["merci", "thanks", "thank", "parfait", "super", "شكرا", "شكر"],
     bye:       ["au revoir", "bye", "goodbye", "see you", "salut a bientot", "a bientot", "مع السلامه", "الي اللقاء", "الى اللقاء"],

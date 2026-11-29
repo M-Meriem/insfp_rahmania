@@ -770,6 +770,7 @@
     const A = {
       accueil: (C) => C.hello,
       institut: (C) => C.institut,
+      visite: (C) => C.visite,
 
       filieres: (C, L) =>
         C.filieres(li(brevetKeys().map((k) => brevet(k, L).titre))),
@@ -864,6 +865,7 @@
       }
 
       // 3. Sujets généraux
+      if (is(KW.visite))     return out(A.visite(C));
       if (is(KW.inscr))      return out(A.inscription(C));
       if (is(KW.directrice)) return out(A.directrice(C));
       if (is(KW.adresse))    return out(A.adresse(C));
@@ -965,6 +967,255 @@
       const a = e.target.closest("a[href^='#']");
       if (a && window.innerWidth <= 640) closeChat();
     });
+  })();
+
+  /* ------------------------------------------------------------
+     9b. VISITE VIRTUELLE 360° (Pannellum, chargé à la demande)
+     ------------------------------------------------------------
+     • Photos : dossier panoramas/ — format équirectangulaire 2:1
+       (ex. 4096 × 2048 px, JPEG < 1,5 Mo).
+     • Pour ajouter un lieu : copier une ligne de TOUR_SCENES, ajouter
+       ses textes "tour.s.<id>.n" / ".d" dans i18n.js (FR, EN, AR).
+     • yaw / pitch des flèches : passer TOUR_DEBUG à true, cliquer dans
+       la visite à l'endroit voulu et lire les valeurs dans la console.
+     ------------------------------------------------------------ */
+  (function initTour() {
+    const stage    = $("#tourStage");
+    const viewerEl = $("#tourViewer");
+    const poster   = $("#tourPoster");
+    const startBtn = $("#tourStart");
+    const listEl   = $("#tourList");
+    const nameEl   = $("#tourName");
+    const descEl   = $("#tourDesc");
+    const hintEl   = $("#tourHint");
+    const errorEl  = $("#tourError");
+    if (!stage || !viewerEl || !startBtn || !listEl) return;
+
+    const TOUR_DEBUG = false;
+    const TOUR_FOLDER = "panoramas/";
+
+    // yaw : 0 = centre de l'image, positif vers la droite (-180 à 180)
+    // pitch : 0 = horizon, positif vers le haut
+    const TOUR_SCENES = [
+      { id: "entree",  file: "entree.jpg",
+        links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
+      { id: "info",    file: "info.jpg",
+        links: [{ to: "entree", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
+      { id: "reseaux", file: "reseaux.jpg",
+        links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "cloud", yaw: 90, pitch: -4 }] },
+      { id: "cloud",   file: "cloud.jpg",
+        links: [{ to: "reseaux", yaw: -90, pitch: -4 }, { to: "entree", yaw: 90, pitch: -4 }] }
+    ];
+
+    // Bibliothèque : on essaie la première source, puis la seconde
+    const LIB = {
+      css: [
+        "https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css",
+        "https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+      ],
+      js: [
+        "https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js",
+        "https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"
+      ]
+    };
+
+    const sceneOf = (id) => TOUR_SCENES.find((x) => x.id === id) || TOUR_SCENES[0];
+    const nameOf  = (id) => t("tour.s." + id + ".n");
+    const descOf  = (id) => t("tour.s." + id + ".d");
+
+    let viewer = null;
+    let current = TOUR_SCENES[0].id;
+    let starting = false;
+    let hintTimer = 0;
+
+    /* ---------- chargement de la bibliothèque ---------- */
+    function addLink(href) {
+      return new Promise((resolve, reject) => {
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = href;
+        l.onload = resolve;
+        l.onerror = reject;
+        document.head.appendChild(l);
+      });
+    }
+    function addScript(src) {
+      return new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = src;
+        sc.async = true;
+        sc.onload = resolve;
+        sc.onerror = () => { sc.remove(); reject(new Error("load " + src)); };
+        document.head.appendChild(sc);
+      });
+    }
+    function firstThatLoads(urls, loader) {
+      return urls.reduce(
+        (p, u) => p.catch(() => loader(u)),
+        Promise.reject()
+      );
+    }
+    let libPromise = null;
+    function loadLib() {
+      if (window.pannellum) return Promise.resolve();
+      if (!libPromise) {
+        libPromise = Promise.all([
+          firstThatLoads(LIB.css, addLink),
+          firstThatLoads(LIB.js, addScript)
+        ]).catch((e) => { libPromise = null; throw e; });
+      }
+      return libPromise;
+    }
+
+    /* ---------- liste des lieux + panneau d'information ---------- */
+    function renderList() {
+      listEl.innerHTML = "";
+      TOUR_SCENES.forEach((sc, i) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tour__item";
+        b.dataset.scene = sc.id;
+        b.innerHTML = '<span class="tour__num"></span><span class="tour__label"></span>';
+        b.firstChild.textContent = String(i + 1);
+        b.lastChild.textContent = nameOf(sc.id);
+        b.addEventListener("click", () => goTo(sc.id));
+        li.appendChild(b);
+        listEl.appendChild(li);
+      });
+      syncUI();
+    }
+
+    function syncUI() {
+      $$(".tour__item", listEl).forEach((b) => {
+        const on = b.dataset.scene === current;
+        b.classList.toggle("is-active", on);
+        if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+      if (nameEl) nameEl.textContent = nameOf(current);
+      if (descEl) descEl.textContent = descOf(current);
+    }
+
+    /* ---------- visionneuse ---------- */
+    function buildConfig(startId, view) {
+      const scenes = {};
+      TOUR_SCENES.forEach((sc) => {
+        scenes[sc.id] = {
+          type: "equirectangular",
+          panorama: TOUR_FOLDER + sc.file,
+          hfov: 100,
+          minHfov: 55,
+          maxHfov: 120,
+          pitch: 0,
+          yaw: 0,
+          hotSpots: sc.links.map((l) => ({
+            type: "scene",
+            sceneId: l.to,
+            yaw: l.yaw,
+            pitch: l.pitch || 0,
+            cssClass: "tour-hs",
+            text: t("tour.go", { n: nameOf(l.to) })
+          }))
+        };
+      });
+      if (view) {
+        scenes[startId].yaw = view.yaw;
+        scenes[startId].pitch = view.pitch;
+        scenes[startId].hfov = view.hfov;
+      }
+      return {
+        default: {
+          firstScene: startId,
+          sceneFadeDuration: prefersReducedMotion ? 0 : 900,
+          autoLoad: true,
+          showControls: true,
+          showFullscreenCtrl: true,
+          showZoomCtrl: true,
+          compass: false,
+          mouseZoom: false,          // la molette continue de faire défiler la page
+          keyboardZoom: true,
+          hotSpotDebug: TOUR_DEBUG,
+          autoRotate: (prefersReducedMotion || view) ? 0 : -2,
+          autoRotateStopDelay: 10000,
+          strings: { loadingLabel: t("tour.loading") }
+        },
+        strings: { loadingLabel: t("tour.loading") },
+        scenes: scenes
+      };
+    }
+
+    function createViewer(startId, view) {
+      viewer = window.pannellum.viewer(viewerEl, buildConfig(startId, view));
+      current = startId;
+      viewer.on("scenechange", (id) => { current = id; syncUI(); });
+      viewer.on("error", () => {
+        showError(window.location.protocol === "file:" ? t("tour.errFile") : t("tour.errImg"));
+      });
+      syncUI();
+    }
+
+    function showError(msg) {
+      if (!errorEl) return;
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      if (hintEl) hintEl.hidden = true;
+    }
+
+    function showHint() {
+      if (!hintEl) return;
+      hintEl.hidden = false;
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => { hintEl.hidden = true; }, 6000);
+    }
+
+    function start(sceneId) {
+      if (viewer || starting) return;
+      starting = true;
+      stage.classList.add("is-loading");
+      if (errorEl) errorEl.hidden = true;
+
+      loadLib().then(() => {
+        createViewer(sceneId || current);
+        poster.classList.add("is-hidden");
+        showHint();
+      }).catch(() => {
+        if (errorEl) errorEl.hidden = false;
+      }).then(() => {
+        starting = false;
+        stage.classList.remove("is-loading");
+      });
+    }
+
+    function goTo(id) {
+      if (viewer) {
+        if (id !== current) viewer.loadScene(id);
+        // Sur mobile la liste est sous la visionneuse : on remonte la voir
+        if (stage.getBoundingClientRect().top < 0) {
+          stage.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      } else {
+        current = id;
+        syncUI();
+        start(id);
+      }
+    }
+
+    // Changement de langue : on reconstruit la visionneuse (textes des flèches)
+    // en conservant le lieu et l'orientation courants.
+    function rebuild() {
+      renderList();
+      if (!viewer) return;
+      const view = { yaw: viewer.getYaw(), pitch: viewer.getPitch(), hfov: viewer.getHfov() };
+      const id = viewer.getScene();
+      viewer.destroy();
+      viewer = null;
+      viewerEl.innerHTML = "";
+      createViewer(id, view);
+    }
+
+    startBtn.addEventListener("click", () => start(current));
+    renderList();
+    langHooks.push(rebuild);
   })();
 
   /* ------------------------------------------------------------

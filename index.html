@@ -111,6 +111,13 @@
     <path d="M2.8 19.5c.4-3.3 3-5.2 6.2-5.2s5.8 1.9 6.2 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
     <path d="M15.6 5.4a3.2 3.2 0 0 1 0 6.2M17.6 14.6c2 .6 3.4 2.2 3.7 4.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
   </symbol>
+  <symbol id="i-360" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="12" rx="9.2" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M12 3.2c2.4 2.2 3.6 5.2 3.6 8.8s-1.2 6.6-3.6 8.8c-2.4-2.2-3.6-5.2-3.6-8.8S9.6 5.4 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6Z" fill="currentColor"/>
+  </symbol>
 </svg>
 
 <!-- ===================== HEADER ===================== -->
@@ -127,6 +134,7 @@
     <nav class="nav" id="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
       <a href="#accueil" class="is-active" data-i18n="nav.home">Accueil</a>
       <a href="#institut" data-i18n="nav.institute">L'institut</a>
+      <a href="#visite" data-i18n="nav.tour">Visite 360°</a>
       <a href="#formations" data-i18n="nav.programs">Formations</a>
       <a href="#statistiques" data-i18n="nav.stats">Statistiques</a>
       <a href="#directrice" data-i18n="nav.director">La directrice</a>
@@ -251,6 +259,59 @@
           <strong data-i18n="tile4.t">Brevets d'État</strong>
           <span data-i18n="tile4.s">BTS et Brevet Professionnel</span>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISITE VIRTUELLE 360° ===================== -->
+  <!-- Les photos sont dans le dossier panoramas/ (voir TOUR_SCENES dans script.js).
+       Les images actuelles sont des IMAGES DE TEST (rendus 3D simulés) : remplacez-les par vos vraies photos 360°. -->
+  <section class="section tour" id="visite">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow eyebrow--light" data-i18n="tour.eyebrow">Visite virtuelle</span>
+        <h2 data-i18n="tour.h2">Parcourez l'institut en 360°, sans quitter votre écran</h2>
+        <p data-i18n="tour.p">
+          Entrez dans nos salles informatiques, notre laboratoire réseaux et fibre
+          optique et nos espaces cloud et cybersécurité. Glissez pour regarder
+          autour de vous, puis suivez les flèches pour passer d'une salle à l'autre.
+        </p>
+      </div>
+
+      <div class="tour__shell reveal">
+        <div class="tour__stage" id="tourStage">
+          <div class="tour__viewer" id="tourViewer" dir="ltr" role="region"
+               aria-label="Visite virtuelle à 360° de l'institut" data-i18n-attr="aria-label:tour.stageAria"></div>
+
+          <div class="tour__poster" id="tourPoster">
+            <span class="tour__poster-icon"><svg><use href="#i-360"/></svg></span>
+            <strong data-i18n="tour.posterT">Visite virtuelle de l'INSFP Rahmania</strong>
+            <span class="tour__poster-sub" data-i18n="tour.posterP">4 lieux à explorer · fonctionne sur téléphone, tablette et ordinateur</span>
+            <button class="btn btn--primary" id="tourStart" type="button">
+              <svg aria-hidden="true"><use href="#i-play"/></svg>
+              <span data-i18n="tour.start">Lancer la visite</span>
+            </button>
+          </div>
+
+          <p class="tour__hint" id="tourHint" hidden data-i18n="tour.hint">Faites glisser pour regarder autour de vous</p>
+
+          <p class="tour__error" id="tourError" role="alert" hidden data-i18n="tour.err">
+            Impossible de charger la visite pour le moment. Vérifiez votre connexion et réessayez.
+          </p>
+        </div>
+
+        <aside class="tour__side">
+          <ol class="tour__list" id="tourList" aria-label="Lieux de la visite" data-i18n-attr="aria-label:tour.listAria"></ol>
+
+          <div class="tour__info" aria-live="polite">
+            <h3 id="tourName"></h3>
+            <p id="tourDesc"></p>
+          </div>
+
+          <a href="#contact" class="btn btn--ghost tour__cta">
+            <span data-i18n="tour.cta">Planifier une visite sur place</span> <svg><use href="#i-arrow"/></svg>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
@@ -480,7 +541,10 @@
 
       <p class="contact__address reveal">
         <svg><use href="#i-pin"/></svg>
-        <span data-i18n="ct.addr">INSFP Rahmania — Pôle de Sidi Abdellah, Rahmania, Alger, Algérie</span>
+        <a href="https://www.google.com/maps/place/MWH5%2B764,+Rahmania/@36.6781627,2.9065674,321m/data=!3m1!1e3!4m5!3m4!1s0x128fa5c84826366d:0x4dcbf9159d28297a!8m2!3d36.6781375!4d2.9080781" target="_blank" rel="noopener noreferrer"
+           aria-label="Ouvrir l'adresse de l'institut dans Google Maps" data-i18n-attr="aria-label:ct.mapAria">
+          <span data-i18n="ct.addr">INSFP Rahmania — Pôle de Sidi Abdellah, Rahmania, Alger, Algérie</span>
+        </a>
       </p>
     </div>
   </section>
@@ -509,6 +573,7 @@
         <ul>
           <li><a href="#accueil" data-i18n="nav.home">Accueil</a></li>
           <li><a href="#institut" data-i18n="nav.institute">L'institut</a></li>
+          <li><a href="#visite" data-i18n="nav.tour">Visite 360°</a></li>
           <li><a href="#formations" data-i18n="nav.programs">Formations</a></li>
           <li><a href="#statistiques" data-i18n="nav.stats">Statistiques</a></li>
           <li><a href="#directrice" data-i18n="nav.director">La directrice</a></li>
