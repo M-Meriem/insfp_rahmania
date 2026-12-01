@@ -115,6 +115,15 @@
     <ellipse cx="12" cy="12" rx="9.2" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
     <path d="M12 3.2c2.4 2.2 3.6 5.2 3.6 8.8s-1.2 6.6-3.6 8.8c-2.4-2.2-3.6-5.2-3.6-8.8S9.6 5.4 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
   </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24">
+    <path d="M4.5 8h2.6l1.3-2h7.2l1.3 2h2.6a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="i-image" viewBox="0 0 24 24">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="9" cy="10" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="m4 17 5-4.6 3.4 3 3-2.6L20 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="i-play" viewBox="0 0 24 24">
     <path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6Z" fill="currentColor"/>
   </symbol>
@@ -137,6 +146,7 @@
       <a href="#visite" data-i18n="nav.tour">Visite 360°</a>
       <a href="#formations" data-i18n="nav.programs">Formations</a>
       <a href="#statistiques" data-i18n="nav.stats">Statistiques</a>
+      <a href="#albums" data-i18n="nav.albums">Albums</a>
       <a href="#directrice" data-i18n="nav.director">La directrice</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -474,6 +484,26 @@
     </div>
   </section>
 
+  <!-- ===================== ALBUMS PHOTOS ===================== -->
+  <!-- Les albums sont décrits dans l'objet ALBUMS de script.js ; les photos sont dans le dossier albums/. -->
+  <section class="section section--alt albums" id="albums">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-i18n="album.eyebrow">Albums photos</span>
+        <h2 data-i18n="album.h2">La vie de l'institut en images</h2>
+        <p data-i18n="album.p">
+          Parcourez les albums de l'INSFP Rahmania : journées portes ouvertes,
+          ateliers pratiques, cérémonies et rencontres. Cliquez sur un album
+          pour découvrir toutes ses photos.
+        </p>
+      </div>
+
+      <div class="albums__grid" id="albumsGrid">
+        <!-- Cartes générées par script.js à partir de l'objet ALBUMS -->
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== DIRECTRICE ===================== -->
   <section class="directrice" id="directrice">
     <div class="container">
@@ -576,6 +606,7 @@
           <li><a href="#visite" data-i18n="nav.tour">Visite 360°</a></li>
           <li><a href="#formations" data-i18n="nav.programs">Formations</a></li>
           <li><a href="#statistiques" data-i18n="nav.stats">Statistiques</a></li>
+          <li><a href="#albums" data-i18n="nav.albums">Albums</a></li>
           <li><a href="#directrice" data-i18n="nav.director">La directrice</a></li>
         </ul>
       </div>
@@ -638,6 +669,43 @@
     <a href="#contact" class="btn btn--primary modal__cta" data-close>
       <span data-i18n="modal.cta">Demander une inscription</span> <svg><use href="#i-arrow"/></svg>
     </a>
+  </div>
+</div>
+
+<!-- ===================== VISIONNEUSE D'ALBUM ===================== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb__backdrop" data-lb-close></div>
+
+  <div class="lb__panel">
+    <header class="lb__head">
+      <div class="lb__titles">
+        <h3 id="lbTitle"></h3>
+        <span id="lbCount"></span>
+      </div>
+      <button class="lb__close" id="lbClose" type="button" aria-label="Fermer l'album" data-i18n-attr="aria-label:album.close">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+
+    <div class="lb__stage" id="lbStage">
+      <button class="lb__nav lb__prev" id="lbPrev" type="button" aria-label="Photo précédente" data-i18n-attr="aria-label:album.prev">
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+
+      <figure class="lb__figure">
+        <img id="lbImg" alt="" decoding="async">
+        <div class="lb__missing" id="lbMissing" hidden>
+          <svg aria-hidden="true"><use href="#i-image"/></svg>
+          <span id="lbMissingTxt"></span>
+        </div>
+      </figure>
+
+      <button class="lb__nav lb__next" id="lbNext" type="button" aria-label="Photo suivante" data-i18n-attr="aria-label:album.next">
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+
+    <div class="lb__thumbs" id="lbThumbs"></div>
   </div>
 </div>
 

@@ -344,6 +344,197 @@
   langHooks.push(() => renderStats(true));
 
   /* ------------------------------------------------------------
+     4b. ALBUMS PHOTOS + VISIONNEUSE
+         Pour ajouter une photo : déposez-la dans le dossier de
+         l'album (ex. albums/portes-ouvertes/) et ajoutez son nom
+         dans la liste « photos ». Pour un nouvel album : ajoutez un
+         bloc ici + ses textes dans i18n.js (album.<id>.t / .d).
+     ------------------------------------------------------------ */
+  const ALBUMS = [
+    { id: "portes",       dossier: "albums/portes-ouvertes/", hue: 190,
+      photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
+    { id: "ateliers",     dossier: "albums/ateliers/",        hue: 172,
+      photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
+    { id: "diplomes",     dossier: "albums/diplomes/",        hue: 205,
+      photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
+    { id: "partenariats", dossier: "albums/partenariats/",    hue: 160,
+      photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] }
+  ];
+
+  const albumSrc   = (a, i) => a.dossier + a.photos[i];
+  const albumTitle = (a) => t("album." + a.id + ".t");
+  const albumDesc  = (a) => t("album." + a.id + ".d");
+  const escHtml    = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+  // N'affiche l'image qu'une fois chargée ; si le fichier manque, le visuel de remplacement reste
+  function imgOnLoad(img) {
+    const ok = () => img.classList.add("is-loaded");
+    if (img.complete && img.naturalWidth > 0) ok();
+    img.addEventListener("load", ok);
+    img.addEventListener("error", () => { img.hidden = true; });
+  }
+
+  function renderAlbums(instant) {
+    const grid = $("#albumsGrid");
+    if (!grid) return;
+
+    grid.innerHTML = ALBUMS.map((a, i) =>
+      '<button class="album reveal' + (instant ? " is-in" : "") + '" type="button" data-album="' + i + '"' +
+        ' style="--d:' + ((i % 4) * 0.06).toFixed(2) + 's;--h:' + a.hue + '"' +
+        ' aria-label="' + escHtml(t("album.open", { n: albumTitle(a) })) + '">' +
+        '<span class="album__cover">' +
+          '<span class="album__ph" aria-hidden="true"><svg><use href="#i-camera"></use></svg></span>' +
+          '<img src="' + escHtml(albumSrc(a, 0)) + '" alt="" loading="lazy" decoding="async">' +
+          '<span class="album__count"><svg aria-hidden="true"><use href="#i-image"></use></svg>' +
+            t("album.count", { n: a.photos.length }) + '</span>' +
+        '</span>' +
+        '<span class="album__body">' +
+          '<strong>' + escHtml(albumTitle(a)) + '</strong>' +
+          '<span>' + escHtml(albumDesc(a)) + '</span>' +
+        '</span>' +
+      '</button>'
+    ).join("");
+
+    // Photo de couverture absente : on garde le visuel de remplacement (dégradé + icône)
+    $$(".album__cover img", grid).forEach(imgOnLoad);
+
+  }
+
+  const lb = {
+    root: $("#lightbox"), img: $("#lbImg"), missing: $("#lbMissing"),
+    missingTxt: $("#lbMissingTxt"), title: $("#lbTitle"), count: $("#lbCount"),
+    thumbs: $("#lbThumbs"), prev: $("#lbPrev"), next: $("#lbNext"),
+    close: $("#lbClose"), stage: $("#lbStage")
+  };
+  let lbAlbum = -1, lbIndex = 0, lbFocus = null;
+
+  function lbShow(i) {
+    const a = ALBUMS[lbAlbum];
+    if (!a) return;
+    const n = a.photos.length;
+    lbIndex = (i + n) % n;
+
+    lb.missing.hidden = true;
+    lb.img.hidden = false;
+    lb.img.alt = albumTitle(a) + " — " + (lbIndex + 1) + " / " + n;
+    lb.img.src = albumSrc(a, lbIndex);
+    lb.count.textContent = (lbIndex + 1) + " / " + n;
+
+    $$(".lb__thumb", lb.thumbs).forEach((b, k) => {
+      const on = k === lbIndex;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-current", on ? "true" : "false");
+      if (on && lb.thumbs.scrollTo) {
+        lb.thumbs.scrollTo({
+          left: b.offsetLeft - (lb.thumbs.clientWidth - b.offsetWidth) / 2,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      }
+    });
+
+    // Précharge les voisines
+    [lbIndex - 1, lbIndex + 1].forEach((k) => {
+      const p = new Image();
+      p.src = albumSrc(a, (k + n) % n);
+    });
+  }
+
+  function lbBuild() {
+    const a = ALBUMS[lbAlbum];
+    if (!a) return;
+    lb.title.textContent = albumTitle(a);
+    lb.missingTxt.textContent = t("album.missing");
+    lb.thumbs.innerHTML = a.photos.map((p, k) =>
+      '<button class="lb__thumb" type="button" data-i="' + k + '" aria-label="' +
+        escHtml(t("album.thumb", { i: k + 1 })) + '">' +
+        '<img src="' + escHtml(albumSrc(a, k)) + '" alt="" loading="lazy" decoding="async">' +
+      '</button>'
+    ).join("");
+    $$(".lb__thumb img", lb.thumbs).forEach(imgOnLoad);
+    const single = a.photos.length < 2;
+    lb.prev.hidden = lb.next.hidden = single;
+    lb.thumbs.hidden = single;
+  }
+
+  function openAlbum(i, trigger) {
+    if (!lb.root || !ALBUMS[i]) return;
+    lbFocus = trigger || document.activeElement;
+    lbAlbum = i;
+    lbBuild();
+    lbShow(0);
+    lb.root.hidden = false;
+    document.body.classList.add("modal-open");
+    setTimeout(() => lb.close.focus(), 50);
+  }
+
+  function closeAlbum() {
+    if (!lb.root || lb.root.hidden) return;
+    lb.root.hidden = true;
+    lb.img.removeAttribute("src");
+    document.body.classList.remove("modal-open");
+    lbAlbum = -1;
+    if (lbFocus && typeof lbFocus.focus === "function") lbFocus.focus();
+  }
+
+  if (lb.root) {
+    $("#albumsGrid") && $("#albumsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-album]");
+      if (card) openAlbum(parseInt(card.dataset.album, 10), card);
+    });
+
+    lb.img.addEventListener("error", () => {
+      lb.img.hidden = true;
+      lb.missing.hidden = false;
+    });
+
+    lb.prev.addEventListener("click", () => lbShow(lbIndex - 1));
+    lb.next.addEventListener("click", () => lbShow(lbIndex + 1));
+    lb.close.addEventListener("click", closeAlbum);
+    $$("[data-lb-close]", lb.root).forEach((el) => el.addEventListener("click", closeAlbum));
+    lb.thumbs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-i]");
+      if (b) lbShow(parseInt(b.dataset.i, 10));
+    });
+
+    // Glisser le doigt pour changer de photo
+    let sx = null;
+    lb.stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.stage.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      sx = null;
+      if (Math.abs(dx) < 50) return;
+      const rtl = document.documentElement.dir === "rtl";
+      lbShow(lbIndex + ((dx < 0) !== rtl ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (lb.root.hidden) return;
+      const rtl = document.documentElement.dir === "rtl";
+      if (e.key === "Escape") { closeAlbum(); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); lbShow(lbIndex + (rtl ? -1 : 1)); }
+      if (e.key === "ArrowLeft")  { e.preventDefault(); lbShow(lbIndex + (rtl ? 1 : -1)); }
+      if (e.key === "Home") { e.preventDefault(); lbShow(0); }
+      if (e.key === "End")  { e.preventDefault(); lbShow(ALBUMS[lbAlbum].photos.length - 1); }
+
+      // Piège de focus
+      if (e.key === "Tab") {
+        const f = $$("button", lb.root).filter((el) => !el.hidden && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  renderAlbums();
+  langHooks.push(() => {
+    renderAlbums(true);
+    if (lb.root && !lb.root.hidden) { lbBuild(); lbShow(lbIndex); }
+  });
+
+  /* ------------------------------------------------------------
      3. MENU MOBILE
      ------------------------------------------------------------ */
   const burger = $("#burger");

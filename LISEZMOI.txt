@@ -1,0 +1,3 @@
+Déposez vos photos dans chaque dossier (01.jpg, 02.jpg, ... 06.jpg).
+Pour changer les noms / le nombre de photos ou ajouter un album :
+modifiez l'objet ALBUMS dans script.js (et les textes album.<id>.t / .d dans i18n.js).
