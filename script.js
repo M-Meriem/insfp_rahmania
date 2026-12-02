@@ -353,8 +353,8 @@
   const ALBUMS = [
     { id: "portes",       dossier: "albums/portes-ouvertes/", hue: 190,
       photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
-    { id: "ateliers",     dossier: "albums/ateliers/",        hue: 172,
-      photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
+    { id: "san3a",     dossier: "albums/san3a/",  hue: 172,
+      photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg","7.jpg"] },
     { id: "diplomes",     dossier: "albums/diplomes/",        hue: 205,
       photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"] },
     { id: "partenariats", dossier: "albums/partenariats/",    hue: 160,
@@ -362,6 +362,18 @@
   ];
 
   const albumSrc   = (a, i) => a.dossier + a.photos[i];
+
+  // Si « 01.jpg » est introuvable, on essaie 01.jpeg, 01.png, 01.webp, 01.JPG...
+  const EXTS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+  function nextSrc(img) {
+    const base = (img.dataset.base || (img.dataset.base = img.getAttribute("src").replace(/\.[^./]+$/, "")));
+    const orig = img.dataset.orig || (img.dataset.orig = img.getAttribute("src"));
+    const tried = parseInt(img.dataset.try || "0", 10);
+    const cands = EXTS.map((e) => base + e).filter((u) => u !== orig);
+    if (tried >= cands.length) return null;
+    img.dataset.try = String(tried + 1);
+    return cands[tried];
+  }
   const albumTitle = (a) => t("album." + a.id + ".t");
   const albumDesc  = (a) => t("album." + a.id + ".d");
   const escHtml    = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -371,7 +383,10 @@
     const ok = () => img.classList.add("is-loaded");
     if (img.complete && img.naturalWidth > 0) ok();
     img.addEventListener("load", ok);
-    img.addEventListener("error", () => { img.hidden = true; });
+    img.addEventListener("error", () => {
+      const n = nextSrc(img);
+      if (n) img.src = n; else img.hidden = true;
+    });
   }
 
   function renderAlbums(instant) {
@@ -417,6 +432,7 @@
     lb.missing.hidden = true;
     lb.img.hidden = false;
     lb.img.alt = albumTitle(a) + " — " + (lbIndex + 1) + " / " + n;
+    delete lb.img.dataset.try; delete lb.img.dataset.base; delete lb.img.dataset.orig;
     lb.img.src = albumSrc(a, lbIndex);
     lb.count.textContent = (lbIndex + 1) + " / " + n;
 
@@ -483,6 +499,8 @@
     });
 
     lb.img.addEventListener("error", () => {
+      const n = nextSrc(lb.img);
+      if (n) { lb.img.src = n; return; }
       lb.img.hidden = true;
       lb.missing.hidden = false;
     });
