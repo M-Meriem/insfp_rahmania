@@ -49,7 +49,7 @@
       meta: [
         { icone: "i-clock", texte: "30 mois" },
         { icone: "i-award", texte: "Brevet d'État" },
-        { icone: "i-cap",   texte: "Niveau Bac " },
+        { icone: "i-cap",   texte: "Niveau Bac" },
         { icone: "i-layers", texte: "Stage en entreprise" }
       ],
       objectif:
@@ -80,7 +80,7 @@
       meta: [
         { icone: "i-clock", texte: "30 mois" },
         { icone: "i-award", texte: "Brevet d'État" },
-        { icone: "i-cap",   texte: "Niveau Bac " },
+        { icone: "i-cap",   texte: "Niveau Bac" },
         { icone: "i-layers", texte: "Ateliers 3D / VR" }
       ],
       objectif:
@@ -201,7 +201,7 @@
       meta: [
         { icone: "i-clock", texte: "24 mois" },
         { icone: "i-award", texte: "Brevet d'État" },
-        { icone: "i-cap",   texte: "Niveau Bac " },
+        { icone: "i-cap",   texte: "Niveau Bac" },
         { icone: "i-layers", texte: "Plateformes virtualisées" }
       ],
       objectif:
@@ -231,7 +231,7 @@
       meta: [
         { icone: "i-clock", texte: "30 mois" },
         { icone: "i-award", texte: "Brevet d'État" },
-        { icone: "i-cap",   texte: "Niveau Bac " },
+        { icone: "i-cap",   texte: "Niveau Bac" },
         { icone: "i-layers", texte: "Laboratoire sécurité" }
       ],
       objectif:
@@ -606,7 +606,7 @@
   // Fermer le menu lors d'un redimensionnement vers desktop
   window.addEventListener("resize", () => {
     if (window.innerWidth > 900) closeMenu();
-  });
+  }, { passive: true });
 
   /* ------------------------------------------------------------
      4. HEADER AU SCROLL & BOUTON RETOUR EN HAUT
@@ -634,6 +634,7 @@
       scrollTicking = true;
       requestAnimationFrame(() => {
         onScroll();
+        setActiveLink();
         scrollTicking = false;
       });
     },
@@ -660,15 +661,25 @@
     })
     .filter(Boolean);
 
+  let secTops = [];
+  const measureSections = () => { secTops = sections.map((s) => s.offsetTop); };
+  measureSections();
+  window.addEventListener("load", measureSections);
+  window.addEventListener("resize", measureSections, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSections);
+  let activeId = null;
+
   function setActiveLink() {
     if (!navLinks.length || !sections.length) return;
 
     const scrollPos = window.scrollY + 140;
     let currentId = sections[0].id;
 
-    sections.forEach((sec) => {
-      if (sec.offsetTop <= scrollPos) currentId = sec.id;
-    });
+    for (let i = 0; i < sections.length; i++) {
+      if (secTops[i] <= scrollPos) currentId = sections[i].id;
+    }
+    if (currentId === activeId) return;
+    activeId = currentId;
 
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === "#" + currentId;
@@ -680,14 +691,6 @@
       }
     });
   }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      requestAnimationFrame(setActiveLink);
-    },
-    { passive: true }
-  );
 
   /* ------------------------------------------------------------
      6. ANIMATIONS D'APPARITION (REVEAL)
@@ -1179,7 +1182,7 @@
   })();
 
   /* ------------------------------------------------------------
-     9b. VISITE VIRTUELLE 360° (Pannellum, chargé à la demande)
+     9c. VISITE VIRTUELLE 360° (Pannellum, chargé à la demande)
      ------------------------------------------------------------
      • Photos : dossier panoramas/ — format équirectangulaire 2:1
        (ex. 4096 × 2048 px, JPEG < 1,5 Mo).
@@ -1206,13 +1209,13 @@
     // yaw : 0 = centre de l'image, positif vers la droite (-180 à 180)
     // pitch : 0 = horizon, positif vers le haut
     const TOUR_SCENES = [
-      { id: "entree",  file: "entree.jpg",
+      { id: "entree",  file: "C:\Users\USER\Documents\site-optimise\panoramas\entree.jpg",
         links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
-      { id: "info",    file: "info.jpg",
+      { id: "info",    file: "C:\Users\USER\Documents\site-optimise\panoramas\info.jpg",
         links: [{ to: "entree", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
-      { id: "reseaux", file: "reseaux.jpg",
+      { id: "reseaux", file: "C:\Users\USER\Documents\site-optimise\panoramas\reseaux.jpg",
         links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "cloud", yaw: 90, pitch: -4 }] },
-      { id: "cloud",   file: "cloud.jpg",
+      { id: "cloud",   file: "C:\Users\USER\Documents\site-optimise\panoramas\cloud.jpg",
         links: [{ to: "reseaux", yaw: -90, pitch: -4 }, { to: "entree", yaw: 90, pitch: -4 }] }
     ];
 
@@ -1450,9 +1453,21 @@
     frAttrs.set(el, map);
   });
 
+  // La police arabe (Cairo) n'est téléchargée que si la langue arabe est utilisée
+  let cairoLoaded = false;
+  function loadCairo() {
+    if (cairoLoaded) return;
+    cairoLoaded = true;
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap";
+    document.head.appendChild(l);
+  }
+
   function applyLanguage(lang, persist) {
     if (LANGS.indexOf(lang) === -1) lang = "fr";
     LANG = lang;
+    if (lang === "ar") loadCairo();
     const dict = I18N[lang] || {};
     const root = document.documentElement;
     root.lang = lang;
@@ -1478,6 +1493,7 @@
     $$(".lang-switch [data-lang]").forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
 
+    // L'année est dans un bloc traduit : on la réécrit après chaque changement de langue
     const y = $("#year");
     if (y) y.textContent = new Date().getFullYear();
 
