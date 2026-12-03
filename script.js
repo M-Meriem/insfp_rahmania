@@ -1209,13 +1209,13 @@
     // yaw : 0 = centre de l'image, positif vers la droite (-180 à 180)
     // pitch : 0 = horizon, positif vers le haut
     const TOUR_SCENES = [
-      { id: "entree",  file: "C:\Users\USER\Documents\site-optimise\panoramas\entree.jpg",
+      { id: "entree",  file: "entree.jpg",
         links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
-      { id: "info",    file: "C:\Users\USER\Documents\site-optimise\panoramas\info.jpg",
+      { id: "info",    file: "info.jpg",
         links: [{ to: "entree", yaw: -90, pitch: -4 }, { to: "reseaux", yaw: 90, pitch: -4 }] },
-      { id: "reseaux", file: "C:\Users\USER\Documents\site-optimise\panoramas\reseaux.jpg",
+      { id: "reseaux", file: "reseaux.jpg",
         links: [{ to: "info", yaw: -90, pitch: -4 }, { to: "cloud", yaw: 90, pitch: -4 }] },
-      { id: "cloud",   file: "C:\Users\USER\Documents\site-optimise\panoramas\cloud.jpg",
+      { id: "cloud",   file: "cloud.jpg",
         links: [{ to: "reseaux", yaw: -90, pitch: -4 }, { to: "entree", yaw: 90, pitch: -4 }] }
     ];
 
